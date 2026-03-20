@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* General styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    body {
+      background-color: #F5EFE6;
+      /* Cream background */
+      color: #333333;
+      /* Text color */
+    }
+
+    /* Navbar styles */
+    .navbar {
+      background-color: #FFFFFF;
+      /* White background */
+      padding: 15px;
+      /* Padding for navbar */
+      border-bottom: 1px solid #ccc;
+      /* Subtle bottom border */
+    }
+
+    .navbar a {
+      color: #333333;
+      /* Link color */
+    }
+
+    .navbar-nav li a,
+    .navbar-brand {
+      color: #333333 !important;
+      /* Navbar links color */
+      transition: color 0.3s;
+      /* Smooth transition for hover effect */
+    }
+
+    .navbar-nav li a:hover,
+    .navbar-brand:hover {
+      color: #FF8C00 !important;
+      /* Orange on hover */
+    }
+
+    .navbar .navbar-right {
+      float: right;
+    }
+
+    /* Button styles */
+    .btn-primary {
+      background-color: #FF8C00;
+      /* Orange button */
+      border: none;
+      color: white;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .btn-primary:hover {
+      background-color: #FF7518;
+      /* Darker orange on hover */
+    }
+
+    /* Table styles */
+    .table-responsive {
+      background-color: #FFFFFF;
+      /* White table background */
+      color: #333333;
+      /* Text color */
+      margin-top: 20px;
+      /* Top margin */
+    }
+
+    .table-striped>tbody>tr:nth-of-type(odd) {
+      background-color: #F5F5F5;
+      /* Light gray for odd rows */
+    }
+
+    .table th,
+    .table td {
+      color: #333333;
+      /* Text color in table */
+      vertical-align: middle;
+      /* Center align vertically */
+    }
+
+    /* Center button styles */
+    .text-center .btn {
+      margin-top: 20px;
+      /* Top margin for buttons */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation bar -->
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#">
+          <img src="/images/DekDibbs Football Shop RvBG.png" alt="LogoDekdibbsfootballshop" class="img-fluid"
+            style="height: 35px; width: 150px;">
+        </a>
+      </div>
+      <ul class="nav navbar-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/admin/register">AddAdmin</a></li>
+        <li><a href="/admin/users">User</a></li>
+        <li><a href="#">Order</a></li>
+      </ul>
+      <div class="navbar-right">
+        <div class="left-aligned-text">
+          <span>สิทธิ์การใช้งานเฉพาะผู้ดูแลระบบเท่านั้นนะจ๊ะ</span>
+          <a href="/" class="btn btn-success">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <h3 class="text-center">รายการ UserAccount ทั้งหมด</h3>
+
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>ชื่อ</th>
+            <th>นามสกุล</th>
+            <th>ที่อยู่</th>
+            <th>โทรศัพท์</th>
+            <th>ชื่อผู้ใช้</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach(user=> { %>
+            <tr>
+              <td>
+                <%= user.id %>
+              </td>
+              <td>
+                <%= user.name %>
+              </td>
+              <td>
+                <%= user.lastname %>
+              </td>
+              <td>
+                <%= user.address %>
+              </td>
+              <td>
+                <%= user.telephone %>
+              </td>
+              <td>
+                <%= user.username %>
+              </td>
+            </tr>
+            <% }) %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="text-center">
+      <a href="/" class="btn btn-success">หน้าแรก</a>
+    </div>
+  </div>
+</body>
+
+</html>

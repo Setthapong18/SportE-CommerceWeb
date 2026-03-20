@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>DekdibbsFootballStore</title>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="author" content="">
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" crossorigin="anonymous">
+
+  <link rel="stylesheet" type="text/css" href="/stylesheets/vendor.css">
+  <link rel="stylesheet" type="text/css" href="/stylesheets/style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chilanka&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="offcanvas offcanvas-end" data-bs-scroll="true" tabindex="-1" id="offcanvasCart"
+      aria-labelledby="My Cart">
+      <div class="offcanvas-header justify-content-center">
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+      </div>
+      <div class="offcanvas-body">
+        <div class="order-md-last">
+          <h4 class="d-flex justify-content-between align-items-center mb-3">
+            <span class="text-primary">Your cart</span>
+
+          </h4>
+
+          <button class="w-100 btn btn-primary btn-lg" type="submit">Continue to checkout</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container py-2">
+      <div class="row py-4 pb-0 pb-sm-4 align-items-center ">
+
+        <div class="container">
+          <nav class="main-menu d-flex navbar navbar-expand-lg ">
+
+            <div class="d-flex d-lg-none align-items-end mt-3">
+              <ul class="d-flex justify-content-end list-unstyled m-0">
+                <li>
+                  <a href="/loginForm" class="mx-3">
+                    <iconify-icon icon="healthicons:person" class="fs-4"></iconify-icon>
+                  </a>
+                </li>
+                <li>
+                  <a href="wishlist.html" class="mx-3">
+                    <iconify-icon icon="mdi:heart" class="fs-4"></iconify-icon>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" class="mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                    aria-controls="offcanvasCart">
+                    <iconify-icon icon="mdi:cart" class="fs-4 position-relative"></iconify-icon>
+                    <span class="position-absolute translate-middle badge rounded-circle bg-primary pt-2">
+                      03
+                    </span>
+                  </a>
+                </li>
+
+                <li>
+                  <a href="#" class="mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasSearch"
+                    aria-controls="offcanvasSearch">
+                    <iconify-icon icon="tabler:search" class="fs-4"></iconify-icon>
+                    </span>
+                  </a>
+                </li>
+              </ul>
+
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+              aria-controls="offcanvasNavbar">
+              <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+              aria-labelledby="offcanvasNavbarLabel">
+
+              <div class="offcanvas-header justify-content-center">
+                <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+
+              <div class="offcanvas-body justify-content-between">
+                <a href="/">
+                  <img src="images/DekDibbs Football Shop RvBG.png" alt="logo" class="img-fluid">
+                </a>
+              </div>
+            </div>
+
+            <ul class="navbar-nav menu-list list-unstyled d-flex gap-md-3 mb-0">
+              <li class="nav-item">
+                <a href="" class="nav-link active">Home</a>
+              </li>
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" role="button" id="pages" data-bs-toggle="dropdown"
+                  aria-expanded="false">Pages</a>
+                <ul class="dropdown-menu" aria-labelledby="pages">
+                  <li><a href="/footballEquipment" class="dropdown-item">Football Equipment</a></li>
+                  <li><a href="/footballboots" class="dropdown-item">Kit/Uniform</a></li>
+                  <li><a href="/loginForm" class="dropdown-item">Cart</a></li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a href="/contact" class="nav-link">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a href="/service" class="nav-link">Service</a>
+              </li>
+            </ul>
+
+            <div class="d-none d-lg-flex align-items-end">
+              <ul class="d-flex justify-content-end list-unstyled m-0">
+                <li>
+                  <a href="/loginForm" class="mx-3">
+                    <iconify-icon icon="healthicons:person" class="fs-4"></iconify-icon>
+                  </a>
+                </li>
+
+                <li class="">
+                  <a href="index.html" class="mx-3" data-bs-toggle="offcanvas" data-bs-target="#offcanvasCart"
+                    aria-controls="offcanvasCart">
+                    <iconify-icon icon="mdi:cart" class="fs-4 position-relative"></iconify-icon>
+                    <span class="position-absolute translate-middle badge rounded-circle bg-primary pt-2">
+                    </span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+        </div>
+      </div>
+      </nav>
+    </div>
+    <div class="container-fluid">
+      <hr class="m-0">
+    </div>
+  </header>
+
+  <section id="banner" style="background: #F9F3EC;">
+    <div class="container">
+      <div class="swiper main-swiper">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide py-5">
+            <div class="row banner-content align-items-center">
+              <div class="img-wrapper col-md-5">
+                <img src="images/D1.png" class="img-fluid">
+              </div>
+              <div class="content-wrapper col-md-7 p-5 mb-5">
+                <div class="secondary-font text-primary text-uppercase mb-4">Save 10 - 20 % off</div>
+                <h2 class="banner-title display-1 fw-normal">Best destination for <span class="text-primary">your
+                    Football</span>
+                </h2>
+                <a href="/loginform" class="btn btn-outline-dark btn-lg text-uppercase fs-6 rounded-1">
+                  shop now
+                  <svg width="24" height="24" viewBox="0 0 24 24" class="mb-1">
+                    <use xlink:href="#arrow-right"></use>
+                  </svg></a>
+              </div>
+        <div class="swiper-pagination mb-5"></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <script src="js/jquery-1.11.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+    crossorigin="anonymous"></script>
+  <script src="js/plugins.js"></script>
+  <script src="js/script.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+  <script>
+    var shoppingCart = [];
+
+    function addToCart(productId, productName, productPrice) {
+      var isItemInCart = false;
+      for (var i = 0; i < shoppingCart.length; i++) {
+        if (shoppingCart[i].productId === productId) {
+          isItemInCart = true;
+          break;
+        }
+      }
+
+      if (!isItemInCart) {
+        shoppingCart.push({
+          productId: productId,
+          productName: productName,
+          productPrice: productPrice
+        });
+
+        updateCartCount();
+        updateCartItems();
+        updateCartTotal();
+        updateProductIDsInput();
+      }
+    }
+
+    function updateCartCount() {
+      var cartCount = document.getElementById('cart-count');
+      cartCount.textContent = shoppingCart.length;
+    }
+
+    function updateCartItems() {
+      var cartItems = document.getElementById('cart-items');
+      cartItems.innerHTML = ''; // ล้างรายการก่อน
+
+      shoppingCart.forEach(function (item) {
+        var li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between lh-sm';
+
+        var div = document.createElement('div');
+        var h6 = document.createElement('h6');
+        h6.className = 'my-0';
+        h6.textContent = item.productName;
+
+        var small = document.createElement('small');
+        small.className = 'text-body-secondary';
+        small.textContent = 'Product description'; 
+
+        var span = document.createElement('span');
+        span.className = 'text-body-secondary';
+        span.textContent = '$' + item.productPrice;
+
+        div.appendChild(h6);
+        div.appendChild(small);
+        li.appendChild(div);
+        li.appendChild(span);
+
+        cartItems.appendChild(li);
+      });
+    }
+
+    function updateCartTotal() {
+      var cartTotal = document.querySelector('#cart-total strong');
+      var total = shoppingCart.reduce(function (acc, item) {
+        return acc + parseFloat(item.productPrice);
+      }, 0);
+
+      cartTotal.textContent = '$' + total.toFixed(2);
+
+      // อัปเดต hidden input totalPrice
+      document.getElementById('totalPrice').value = total.toFixed(2);
+    }
+
+    function updateProductIDsInput() {
+      var productIDsInput = document.getElementById('productIDs');
+      var productIDsArray = shoppingCart.map(item => item.productId);
+      productIDsInput.value = productIDsArray.join(',');
+    }
+
+    function showOffcanvasCart() {
+      var offcanvasCart = new bootstrap.Offcanvas(document.getElementById('offcanvasCart'));
+      offcanvasCart.show(); // แสดง offcanvas ทันที
+    }
+  </script>
+
+</body>
+</html>

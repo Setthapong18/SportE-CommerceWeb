@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" crossorigin="anonymous">
+  <title>ตรวจสอบรายการสินค้าที่ทำการสั่งซื้อ</title>
+
+  <style>
+    body {
+      background-color: #f5efe6; /* สีพื้นหลังครีม */
+      font-family: 'Arial', sans-serif;
+    }
+
+    /* สไตล์ตาราง */
+    .table {
+      width: 100%; /* ขยายความกว้างของตารางให้เต็ม */
+      margin: 20px auto;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .table thead th {
+      background-color: #F5EFE6;
+      color: #333;
+      font-weight: bold;
+      text-align: center;
+      padding: 15px;
+    }
+
+    .table tbody td {
+      text-align: center;
+      padding: 15px;
+      vertical-align: middle;
+    }
+
+    .product-image {
+      max-width: 100px; /* กำหนดขนาดของรูปภาพ */
+      height: auto;
+      border-radius: 5px;
+    }
+
+    /* ปุ่มและฟอร์มที่กลางหน้า */
+    .text-center {
+      margin-top: 30px;
+    }
+
+    .table-responsive {
+      margin-top: 30px;
+    }
+
+    /* ปุ่ม + - และ input กล่องจำนวนสินค้าให้อยู่ในบรรทัดเดียวกัน */
+    .input-group {
+      display: inline-flex; /* ให้ปุ่มและ input อยู่ในบรรทัดเดียวกัน */
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-control.quantity-input {
+      width: 60px;
+      text-align: center;
+    }
+
+    /* ปุ่ม + - */
+    .input-group-append .btn-modify-quantity {
+      padding: 5px 15px;
+      border-radius: 5px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-left: 5px; /* เพิ่มระยะห่างด้านซ้าย */
+      margin-right: 5px; /* เพิ่มระยะห่างด้านขวา */
+    }
+
+    /* ปุ่มลดจำนวนสินค้า */
+    .btn-modify-quantity[data-modifier="-"] {
+      background-color: #FF6B6B;
+      border-color: #FF6B6B;
+      color: white;
+    }
+
+    /* ปุ่มเพิ่มจำนวนสินค้า */
+    .btn-modify-quantity[data-modifier="+"] {
+      background-color: #4CAF50;
+      border-color: #4CAF50;
+      color: white;
+    }
+
+    /* ปุ่มลบสินค้า */
+    .btn-remove-item {
+      background-color: #FF4136;
+      border-color: #FF4136;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    /* ปุ่มยืนยันการซื้อ */
+    .btn-secondary {
+      background-color: #FF8C00;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 15px 30px;
+      font-size: 18px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #FF7518;
+    }
+
+    /* สไตล์ราคารวมทั้งหมด (เปลี่ยนสีเป็นแดง) */
+    #totalPrice {
+      font-size: 24px;
+      font-weight: bold;
+      color: red;
+    }
+  </style>
+
+</head>
+<body>
+  
+  <form action="/confirmOrder/<%= customerID %>" method="post">
+    <div class="container mt-4">
+      <h3 class="text-center">ตรวจสอบรายการสินค้าที่ทำการสั่งซื้อ</h3>
+      <h3 class="text-center">แสดงรายการสินค้าที่สั่งซื้อทั้งหมด</h3>
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>รูปภาพ</th>
+              <th>ชื่อสินค้า</th>
+              <th>ราคาสินค้า</th>
+              <th>จำนวนสินค้า</th>
+              <th>ราคารวม</th>
+              <th>ลบสินค้า</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% for (let i = 0; i < products.length; i++) { %>
+              <tr data-product-id="<%= products[i].pro_id %>">
+                <td>
+                  <img src="/uploads/<%= products[i].image %>" alt="Product Image" class="product-image">
+                </td>
+                <td><%= products[i].pro_name %></td>
+                <td><%= products[i].price.toFixed(2) %></td>                  
+                <td>
+                  <div class="input-group" style="max-width: 140px;">
+                    <button class="btn btn-modify-quantity" type="button" data-product-id="<%= products[i].pro_id %>" data-modifier="-">-</button>
+                    <input class="form-control quantity-input" name="quantitys" data-product-id="<%= products[i].pro_id %>" min="1" step="1" required value="<%= quantitys[i] %>">
+                    <button class="btn btn-modify-quantity" type="button" data-product-id="<%= products[i].pro_id %>" data-modifier="+">+</button>
+                  </div>
+                </td>
+                <td><span class="subtotal" data-product-id="<%= products[i].pro_id %>" data-product-price="<%= products[i].price %>"><%= subtotals[i].toFixed(2) %></span></td>
+                <td><button class="btn btn-remove-item" data-product-id="<%= products[i].pro_id %>" type="button">ลบสินค้า</button></td>
+                <input type="hidden" name="ProductID" value='<%= products[i].pro_id %>'>
+                <input type="hidden" name="ProductPrice" value='<%= products[i].price %>'>
+                <input type="hidden" name="subtotals" value='<%= subtotals[i] %>'>          
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+      <div class="text-center mt-4">
+        <p id="totalPrice">ราคารวมทั้งหมด <span id="totalPriceValue"><%= total.toFixed(2) %></span> บาท</p>
+      </div>
+      <div class="text-center">
+        <input type="hidden" name="totalPrice" value="<%= total.toFixed(2) %>">
+        <input type="hidden" name="customerID" value='<%= customerID %>'>
+        <button type="submit" class="btn btn-secondary">ยืนยันการซื้อสินค้า</button>
+      </div>
+    </div>
+  </form>
+
+  <script>
+    const modifyButtons = document.querySelectorAll('.btn-modify-quantity');
+    const removeButtons = document.querySelectorAll('.btn-remove-item'); // ปุ่มลบสินค้า
+    const totalPriceValueElement = document.getElementById('totalPriceValue');
+    const hiddenTotalInput = document.querySelector('input[name="totalPrice"]');
+    
+    let total = parseFloat("<%= total %>");
+    totalPriceValueElement.textContent = total.toFixed(2);
+    hiddenTotalInput.value = total.toFixed(2);
+  
+    modifyButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const modifier = button.getAttribute('data-modifier');
+        const productId = button.getAttribute('data-product-id');
+        const quantityInput = document.querySelector(`input[data-product-id="${productId}"]`);
+        updateQuantity(quantityInput, modifier);
+      });
+    });
+  
+    function updateQuantity(input, modifier) {
+      const productId = input.getAttribute('data-product-id');
+      const subtotalElement = document.querySelector(`span[data-product-id="${productId}"]`);
+  
+      let quantity = parseInt(input.value);
+  
+      if (modifier === '+') {
+        quantity++;
+      } else if (modifier === '-') {
+        if (quantity > 1) {
+          quantity--;
+        }
+      }
+  
+      input.value = quantity;
+      updateSubtotal(productId, quantity, subtotalElement);
+      updateTotalPrice();
+    }
+  
+    function updateSubtotal(productId, quantity, subtotalElement) {
+      const productPrice = parseFloat(subtotalElement.getAttribute('data-product-price'));
+      const subtotal = productPrice * quantity;
+      subtotalElement.textContent = subtotal.toFixed(2);
+    }
+  
+    function updateTotalPrice() {
+      let total = 0;
+  
+      const subtotalElements = document.querySelectorAll('.subtotal'); // ต้องเรียกข้อมูล subtotal ใหม่ทุกครั้ง
+      subtotalElements.forEach(element => {
+        const subtotal = parseFloat(element.textContent);
+        total += subtotal;
+      });
+  
+      totalPriceValueElement.textContent = total.toFixed(2);
+      hiddenTotalInput.value = total.toFixed(2); // อัพเดตค่าใน hidden input เป็นราคาทั้งหมดที่เหลือ
+    }
+  
+    removeButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        const productId = button.getAttribute('data-product-id');
+        const row = document.querySelector(`tr[data-product-id="${productId}"]`);
+        const subtotalElement = document.querySelector(`span[data-product-id="${productId}"]`);
+  
+        // ลบสินค้าที่เลือก
+        const itemSubtotal = parseFloat(subtotalElement.textContent);
+        total -= itemSubtotal; // ลบ subtotal ของสินค้าที่ถูกลบออกจากราคารวม
+        row.remove(); // ลบแถวสินค้า
+  
+        updateTotalPrice(); // อัปเดตราคารวมใหม่หลังจากลบสินค้า
+        checkIfCartIsEmpty(); // ตรวจสอบว่าตะกร้าว่างหรือไม่
+      });
+    });
+  
+    function checkIfCartIsEmpty() {
+      const remainingRows = document.querySelectorAll('tbody tr');
+      if (remainingRows.length === 0) {
+        total = 0; // รีเซ็ตค่าราคารวมเมื่อไม่มีสินค้า
+        totalPriceValueElement.textContent = total.toFixed(2); // ตั้งค่าราคารวมเป็น 0 ถ้าไม่มีสินค้าหลงเหลือ
+        hiddenTotalInput.value = total.toFixed(2); // อัพเดตค่าใน hidden input เป็น 0 ถ้าไม่มีสินค้าเหลือ
+      }
+    }
+  </script>
+  
+  
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product - Arkifootballstore</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #F5EFE6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .product-container {
+            background-color: #FFFFFF;
+            padding: 55px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        .product-container h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .product-container input[type="text"],
+        .product-container input[type="number"],
+        .product-container input[type="file"],
+        .product-container textarea,
+        .product-container select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        .product-container input[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 15px;
+            border-radius: 15px;
+            border: none;
+            background-color: #e19b69;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .product-container input[type="submit"]:hover {
+            background-color: #d78b5b;
+        }
+
+        .product-container .footer-links {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .product-container .footer-links a {
+            color: #e19b69;
+            text-decoration: none;
+        }
+
+        .product-container .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="product-container">
+        <h1>เพิ่มรายการสินค้าสต๊อก</h1>
+
+        <form action="/insert" method="POST" enctype="multipart/form-data" onsubmit="return confirmSubmit()">
+            <input type="text" name="ProductName" placeholder="ชื่อสินค้า" required>
+            <textarea name="ProductDetail" placeholder="รายละเอียดสินค้า" required></textarea>
+            <select name="TypeId" required>
+                <option value="" disabled selected>เลือกประเภทสินค้า</option>
+                <option value="1">ประเภท 1</option>
+                <option value="2">ประเภท 2</option>
+                <!-- เพิ่มประเภทสินค้าอื่นๆ ที่นี่ -->
+            </select>
+            <input type="number" name="ProductPrice" placeholder="ราคา" required>
+            <input type="number" name="Amount" placeholder="จำนวนสินค้า" required>
+            <input type="file" name="ProductImage" accept="image/*" required>
+            <input type="submit" value="บันทึก">
+        </form>
+    </div>
+
+</body>
+
+<script>
+    function confirmSubmit() {
+        return confirm("คุณต้องการบันทึกสินค้านี้ใช่ไหม?");
+    }
+</script>
+
+</html>

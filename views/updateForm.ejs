@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Product - Arkifootballstore</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    body {
+      background-color: #F5EFE6;
+      color: #333333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .edit-container {
+      background-color: #FFFFFF;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+      text-align: center;
+    }
+
+    .edit-container h1 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .edit-container input[type="text"],
+    .edit-container input[type="number"],
+    .edit-container input[type="file"],
+    .edit-container textarea,
+    .edit-container select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    .edit-container button[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #FF8C00;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .edit-container button[type="submit"]:hover {
+      background-color: #FF7518;
+    }
+
+    .product-image {
+      margin-bottom: 20px;
+    }
+
+    .product-image img {
+      max-width: 100px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="edit-container">
+    <h1>แก้ไขรายการสินค้า</h1>
+
+    <!-- แสดงรูปภาพของสินค้า -->
+    <div class="product-image">
+      <img src="/uploads/<%= data.image %>" alt="<%= data.pro_name %>">
+    </div>
+
+    <!-- ฟอร์มสำหรับแก้ไขสินค้า -->
+    <form action="/edit/<%= data.pro_id %>" method="POST" enctype="multipart/form-data">
+      <input type="text" name="ProductName" value="<%= data.pro_name %>" placeholder="ชื่อสินค้า" required>
+      <textarea name="ProductDetail" placeholder="รายละเอียดสินค้า" required><%= data.detail %></textarea>
+
+      <select name="TypeId" required>
+        <option value="" disabled selected>เลือกประเภทสินค้า</option>
+        <option value="1" <%= data.type_id == 1 ? 'selected' : '' %>>ประเภท 1</option>
+        <option value="2" <%= data.type_id == 2 ? 'selected' : '' %>>ประเภท 2</option>
+        <!-- เพิ่มประเภทสินค้าอื่นๆ ที่นี่ -->
+      </select>
+
+      <input type="number" name="ProductPrice" value="<%= data.price %>" placeholder="ราคา" required>
+      <input type="number" name="UnitsInStock" value="<%= data.amount %>" placeholder="จำนวน" required>
+
+      <!-- ช่องสำหรับอัปโหลดรูปภาพใหม่ -->
+      <input type="file" name="ProductImage" accept="image/*">
+      <input type="hidden" name="oldImage" value="<%= data.image %>"> <!-- ส่งค่ารูปภาพเดิม -->
+      
+      <button type="submit">บันทึก</button>
+    </form>
+  </div>
+
+  <script>
+    function confirmEdit() {
+      return confirm("คุณต้องการแก้ไขรายการสินค้าใช่ไหม?");
+    }
+  </script>
+</body>
+
+</html>

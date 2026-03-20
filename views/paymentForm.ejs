@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - DekDibbs Football Shop</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #F5EFE6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .payment-container {
+            background-color: #FFFFFF;
+            padding: 55px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: center;
+        }
+
+        .payment-container h1 {
+            font-size: 24px;
+            font-weight: bold;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .payment-container input[type="text"],
+        .payment-container input[type="file"],
+        .payment-container input[type="tel"],
+        .payment-container input[type="email"] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        .payment-container input[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: none;
+            background-color: #e19b69;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .payment-container input[type="submit"]:hover {
+            background-color: #d78b5b;
+        }
+
+        .amount-input {
+            color: red;
+            text-align: center;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+            width: 100%;
+        }
+
+        .file-upload {
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        .file-upload label {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .slip-image {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .slip-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="payment-container">
+        <h1>ชำระเงิน</h1>
+
+        <form action="/payment/<%= customerID %>/<%= totalAll %>" method="POST" enctype="multipart/form-data">
+            <input type="text" placeholder="ชื่อ-สกุล ผู้รับ" id="name" name="PayName" required>
+            <input type="text" placeholder="ที่อยู่" id="address" name="PayAddress" required>
+            <input type="tel" placeholder="เบอร์โทรศัพท์" id="phone" name="PayTel" required>
+
+            <input type="text" class="amount-input" placeholder="จำนวนเงิน" name="amount" id="amount" value="<%= totalAll %>" required readonly disabled>
+
+            <!-- เพิ่มรูปสลิปโอนเงินร้าน -->
+            <div class="slip-image">
+                <img src="/images/q.jpg" alt="สลิปโอนเงินร้าน" style="width: 50%; height: auto;">
+            </div>
+
+            <div class="file-upload">
+                <label for="slip">แนบสลิปการโอนเงิน:</label>
+                <input type="file" id="slip" name="SlipPayment" accept="image/*" required>
+            </div>
+            
+
+            <input type="hidden" name="cmID" id="hiddencmID" value='<%= customerID %>'>
+            <input type="hidden" name="TotalAll" id="hiddenTotalAll" value='<%= totalAll %>'>
+            <input type="submit" value="ยืนยันข้อมูลชำระเงิน">
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body>
+    <h1>Order Summary</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer Name</th>
+                <th>Total Price</th>
+                <th>Payment Name</th>
+                <th>Address</th>
+                <th>Product Name</th>
+                <th>Quantity</th>
+                <th>Order Price</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% orders.forEach(item => { %>
+                <tr>
+                    <td><%= item.orderID %></td>
+                    <td><%= item.cus_name %></td>
+                    <td><%= item.total_price %></td>
+                    <td><%= item.PayName %></td>
+                    <td><%= item.PayAddress %></td>
+                    <td><%= item.pro_name %></td>
+                    <td><%= item.orderQTY %></td>
+                    <td><%= item.orderPrice %></td>
+                    <td><%= item.Total %></td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>

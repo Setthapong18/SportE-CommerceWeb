@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chilanka&family=Montserrat:wght@300;400;500&display=swap"
+  rel="stylesheet">
+
+  <style>
+    /* ฟอนต์และการตั้งค่าทั่วไป */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Kanit', sans-serif;
+    }
+
+    /* เปลี่ยนพื้นหลังเป็นสีครีม */
+    body {
+      background-color: #F5EFE6; /* พื้นหลังสีครีม */
+      color: #333333; /* ตัวอักษรสีดำ */
+    }
+
+    /* การตั้งค่า Navbar */
+    .navbar {
+      background-color: #FFFFFF; /* พื้นหลังสีขาว */
+      padding: 20px;
+      color: #333333; /* ตัวอักษรสีดำ */
+    }
+    .navbar a {
+      color: #333333; /* สีลิงก์ในเมนู */
+    }
+    .navbar-nav li a, .navbar-brand {
+      color: #333333 !important;
+    }
+    .navbar .navbar-right {
+      float: right;
+      padding-right: 20px;
+    }
+    
+    /* ปุ่มและการจัดกลุ่มใน Navbar */
+    .left-aligned-text {
+      margin-right: 10px;
+    }
+
+    /* ฟอร์มค้นหา */
+    .form-inline .form-control {
+      margin-bottom: 10px;
+    }
+
+    /* ปุ่มค้นหาและเพิ่มสินค้า */
+    .btn-primary {
+      background-color: #FF8C00; /* สีส้มของปุ่ม */
+      border: none;
+      color: white;
+      font-weight: bold;
+    }
+    .btn-primary:hover {
+      background-color: #FF7518;
+    }
+    .btn-success {
+      background-color: #FF8C00; /* สีส้มของปุ่ม */
+      border: none;
+      color: white;
+      font-weight: bold;
+    }
+    .btn-success:hover {
+      background-color: #FF7518;
+    }
+
+    /* ตารางแสดงรายการสินค้า */
+    .table-responsive {
+      background-color: #FFFFFF; /* พื้นหลังสีขาว */
+      color: #333333; /* สีตัวอักษรสีดำ */
+    }
+    .table-striped > tbody > tr:nth-of-type(odd) {
+      background-color: #F5F5F5;
+    }
+    .table-striped > tbody > tr:nth-of-type(even) {
+      background-color: #FFFFFF;
+    }
+    .table th, .table td {
+      color: #333333; /* สีของตัวอักษรในตาราง */
+    }
+
+    /* การแสดงรูปภาพในตาราง */
+    img {
+      max-width: 100px;
+      height: auto;
+    }
+
+    /* ปุ่มในตาราง */
+    .table a {
+      color: #FF8C00; /* สีลิงก์ในตาราง */
+    }
+    .table a:hover {
+      text-decoration: underline;
+    }
+
+    /* ปุ่มหน้าแรก */
+    .text-center .btn {
+      margin-top: 20px;
+    }
+  </style>
+
+  <script>
+    function confirmDelete() {
+      return confirm("Are you sure you want to delete this product?");
+    }
+  </script>
+</head>
+
+<body>
+  <!-- Navigation bar -->
+  <nav class="navbar navbar-default">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <a class="navbar-brand" href="#">
+          <img src="/images/DekDibbs Football Shop RvBG.png" alt=LogoDekdibbsfootballshop class="img-fluid" style="height: 35px; width: 350px;" ">
+        </a>
+      </div>
+      
+      <h4>
+        <ul class="nav navbar-nav">
+          <li><a href="/">Home</a></li>
+          <li><a href="/">Products</a></li>
+          <li><a href="#">Service</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </h4>
+      <!-- Login and cart -->
+      <div class="navbar-right">
+        <div class="left-aligned-text">        
+          <span>สิทธิ์การใช้งานเฉพาะผู้ดูแลระบบเท่านั้นนะจ๊ะ</span> 
+          <a href="/" class="btn btn-success">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- แสดงรายการสินค้า -->
+  <div class="container mt-4">
+    <h3 class="text-center">แสดงรายการสินค้าทั้งหมด</h3>
+    <form class="form-inline justify-content-center mb-4" method="get" action="/searching">
+      <div class="form-group mx-sm-3">
+        <input type="text" name="q" class="form-control" placeholder="ค้นหา (ชื่อ)" value="">
+      </div>
+      <button type="submit" class="btn btn-primary">ตกลง</button> 
+      <a href="/insertForm" class="btn btn-success">เพิ่มรายการสินค้า</a>  
+    </form>
+
+    <div class="table-responsive">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Product ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Image</th>
+            <th>Edit</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% items.forEach(function(item, index) { %>
+          <tr>
+            <td><%= item.ProductID %></td>
+            <td><%= item.ProductName %></td>
+            <td><%= item.ProductPrice %></td>
+            <td><%= item.UnitsInStock %></td>
+            <td>
+              <img src="/uploads/<%= item.Image %>" alt="Product Image">
+            </td>
+            <td><a href="/edit/<%= item.ProductID %>">Edit</a></td>
+            <td><a href="/delete/<%= item.ProductID %>" onclick="return confirmDelete()">Delete</a></td>
+          </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="text-center">
+      <a href="/" class="btn btn-success">หน้าแรก</a>
+    </div>
+  </div>
+</body>
+</html>
